@@ -1,4 +1,7 @@
-# Chat — Philosophy
+# Nero Chat — Constitution
+
+*Non-negotiable "why" and decision rules for all three repos (equivalent to spec-kit's constitution.md). Changes only by
+deliberate PR.*
 
 *Durable "why." Change rarely, and only deliberately.*
 
@@ -25,7 +28,9 @@ three-stage loop:
    (OpenAPI / Protobuf / Kotlin contracts).
 2. **Verify (Deterministic Harness over Manual Checks)**: Generated code is an unverified hypothesis. Every critical
    flow must transition from observable runtime behavior into an automated, headless verification harness (CLI levers,
-   contract tests, E2E pipelines) so agents can self-verify without human babysitting.
+   contract tests, E2E pipelines) so agents can self-verify without human babysitting. Automation proves correctness; I
+   still personally observe the critical result (happy path + one break test) before merging, because observing is how
+   ownership is built.
 3. **Synthesize (Code to Public Artifact)**: Understanding is incomplete until explained. Every major architectural
    milestone must be distilled into mental models, sequence diagrams, and deep-dive technical articles that prove
    mastery to the broader engineering community.

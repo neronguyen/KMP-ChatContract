@@ -4,9 +4,35 @@ This is the unified documentation index for `KMP-ChatContract`, serving as the *
 Level 1/2 architecture, cross-repository client–server wire flows, and Elephant-and-Goldfish Model (EGM) technical
 design documents.
 
-> **Governance & Authoring Rules**: Follow global git rules in `~/.gemini/config/AGENTS.md`, ecosystem lifecycle
-> governance in [`GOVERNANCE.md`](./GOVERNANCE.md), architectural philosophy in [`PHILOSOPHY.md`](./PHILOSOPHY.md), and
-> repository boundary invariants in [`../AGENTS.md`](../AGENTS.md).
+> **Start here**: the Doc Map below says which file answers which question for all three repos. Global git/AI rules:
+> `~/.gemini/config/AGENTS.md`.
+
+---
+
+## 0. Doc Map (Ecosystem SSOT)
+
+*One question → one home. If a new document doesn't answer a new question, don't create it — extend the existing home.*
+
+| #  | Question                                                 | Lives in                                                                    | Owner                       | Changes when                                                           | Agent loads when                 | Enforced by                                        |
+|----|----------------------------------------------------------|-----------------------------------------------------------------------------|-----------------------------|------------------------------------------------------------------------|----------------------------------|----------------------------------------------------|
+| 1  | How do I work with AI (modes, gates, ownership)?         | `~/.gemini/config/AGENTS.md` (global, all projects)                         | Me                          | Rarely, deliberately                                                   | Always (auto-loaded)             | 1-line mode at chat start; PR Ownership Note       |
+| 2  | Why does this project exist, and what is non-negotiable? | [`CONSTITUTION.md`](./CONSTITUTION.md)                                      | Me                          | Rarely, by deliberate PR                                               | Before any plan                  | Decision filter in every plan; EGM zoom-out review |
+| 3  | How does a change go from idea to merged `main`?         | [`WORKFLOW.md`](./WORKFLOW.md)                                              | Me                          | When the process hurts                                                 | Before planning or branching     | GitHub ruleset, CI, PR template                    |
+| 4  | What are we doing now / next?                            | Linear (`CHAT-<num>`)                                                       | Me                          | Daily                                                                  | When picking a task              | Branch/commit/PR naming (WORKFLOW §5)              |
+| 5  | What must an agent know before touching this repo?       | `<repo>/AGENTS.md` (short; links here)                                      | Me approves, agent proposes | When a boundary or command changes                                     | Always (auto-loaded)             | `./scripts/verify.sh`, architecture tests          |
+| 6  | Where is every doc and diagram?                          | `<repo>/docs/README.md` (this map lives only in Contract)                   | Shared                      | When a doc is added/renamed/retired                                    | When navigating                  | PR checklist "docs per Doc Map"                    |
+| 7  | What does this module promise?                           | `<module>/README.md` (Interface · Invariants · Side Effects · Verification) | Shared                      | Same PR as the module change                                           | Before editing the module        | Module contract invariant + module tests           |
+| 8  | What is on the wire?                                     | `KMP-ChatContract` Kotlin modules (+ generated Backend `docs/openapi.json`) | Me                          | Contract-change PR only                                                | Before any API/WS change         | `apiCheck`, golden error-code snapshots            |
+| 9  | Why was this design chosen?                              | `<repo>/docs/designs/<slug>.md` (EGM)                                       | Me decide, agent drafts     | Once per qualifying change (WORKFLOW §1), then frozen as `Implemented` | When touching that area          | EGM gate + scaffolding pruning (WORKFLOW §1, §3)   |
+| 10 | How does this flow or state lifecycle behave?            | `docs/architecture/specifications/**/*.archify.json` + rendered assets      | Shared                      | With the flow change (`[PLANNED]` → `[AS-IS]`)                         | Before changing a lifecycle/flow | `sync-archify.sh --check` in CI + asserting tests  |
+| 11 | How do I run, verify, deploy?                            | Root `README.md`; Backend `docs/DEPLOYMENT.md`                              | Shared                      | With script/infra changes                                              | When running anything            | CI workflows                                       |
+| 12 | What did I learn, what do I still owe?                   | PR Ownership Note → learning-debt log (location set by the global rule)     | Me                          | Every PR                                                               | Never auto-loaded                | PR template                                        |
+
+**Precedence when documents conflict**: global AGENTS.md (git/AI safety) > CONSTITUTION > WORKFLOW > repo AGENTS.md >
+module README > design docs. Design docs are historical records, not live rules.
+
+**spec-kit equivalence (for agents)**: `constitution.md` ≈ CONSTITUTION.md · `spec.md` + `plan.md` ≈
+`docs/designs/<slug>.md` · `tasks.md` ≈ Linear issues (one slice per PR). We do not add `.specify/` or `tasks.md`.
 
 ---
 
