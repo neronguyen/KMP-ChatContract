@@ -1,7 +1,8 @@
-# NeroChat — Ecosystem Agent Governance & Lifecycle
+# Nero Chat — Workflow (Idea → Merged main)
 
 *Operational rules shared across `KMP-ChatContract`, `KMP-ChatBackend`, and `Android-ChatApp`.*
-*For durable architectural principles and the Mandatory Agent Planning Protocol, see [`PHILOSOPHY.md`](./PHILOSOPHY.md).*
+*For durable architectural principles and the Mandatory Agent Planning Protocol, see [
+`CONSTITUTION.md`](./CONSTITUTION.md).*
 
 ---
 
@@ -68,3 +69,20 @@ When flipping a design document from `Draft` / `In Review` to `Status: Implement
    PRs and `Closes CHAT-<num>` on the final downstream PR).
 5. **EGM Design Docs**: Include `| **Linear Ticket** | [CHAT-<num>](https://linear.app/neronguyen/issue/CHAT-<num>) |`
    in the design document metadata table.
+
+---
+
+## 6. Git & Pull Request Rules (Solo Project, Team Discipline)
+
+1. **`main` is protected**: every change lands via branch + PR, even solo, even one-line docs. No direct commits to
+   `main`.
+2. **No force-push or deletion on `main`**. On your own feature branch, only `git push --force-with-lease`.
+3. **CI must be green before merge**: the PR's required check is `.github/workflows/ci.yml`.
+4. **Squash-merge only**: the PR title becomes the single `main` commit, so it must be a Conventional Commit with
+   `(CHAT-<num>)`. Delete the branch after merge.
+5. **One PR = one slice**: aim for ≤ ~400 changed lines excluding generated files/assets. Bigger means split it.
+6. **Ownership Note required**: fill the 4 lines in the PR template yourself. If you can't, the slice was too big or the
+   agent did too much of the thinking.
+7. **Agents never**: push to or merge into `main`, force-push, rewrite published history, run `git reset --hard` /
+   `git clean -fdx` / `git stash` on a dirty tree they didn't create, or commit secrets (`.env`, keystores, tokens).
+   Agents may commit on feature branches; they push only when asked.

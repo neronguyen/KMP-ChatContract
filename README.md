@@ -5,9 +5,9 @@
 Pure-Kotlin multi-module contract repository containing shared wire DTOs, sealed endpoint error contracts, validation
 rules, and WebSocket message models for the end-to-end chat project.
 
-> **Architecture & Philosophy**
-> - Read [docs/PHILOSOPHY.md](docs/PHILOSOPHY.md) for the architectural principles, decision filters, and AI agent
->     governance rules governing this project.
+> **Architecture & Constitution**
+> - Read [docs/CONSTITUTION.md](docs/CONSTITUTION.md) for the architectural principles and decision filters, and
+>   [docs/WORKFLOW.md](docs/WORKFLOW.md) for the ecosystem workflow and Git/PR rules governing this project.
 > - **Medium
 >     Series**: [Part 1 — End-to-End Type Safety: Sharing Pure Kotlin Contracts Between Android and Spring Boot](https://medium.com/@neronguyen/end-to-end-type-safety-sharing-pure-kotlin-contracts-between-android-and-spring-boot-part-1-8c45e3ab6720)
 
