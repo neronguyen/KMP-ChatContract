@@ -69,6 +69,10 @@ When flipping a design document from `Draft` / `In Review` to `Status: Implement
    PRs and `Closes CHAT-<num>` on the final downstream PR).
 5. **EGM Design Docs**: Include `| **Linear Ticket** | [CHAT-<num>](https://linear.app/neronguyen/issue/CHAT-<num>) |`
    in the design document metadata table.
+6. **Creating an Issue**: Before creating one, read 2–3 similar existing issues and copy their fields. Every issue needs:
+   - **Labels**: one governance label (`egm:skip` | `egm:required`), one or more `repo:*` labels, and one type label (`Feature` | `Improvement` | `Bug`).
+   - **Milestone** (Wave), **priority**, and a description with acceptance criteria and an `Agent notes` block (governance gate, target repos).
+   - Not every PR needs an issue: skip it for tiny chores (typo, dependency bump) and use a `chore:` commit without a ticket suffix. One issue = one outcome; one PR = one slice, so an issue may have several PRs (`Refs` on earlier PRs, `Closes` on the last).
 
 ---
 
