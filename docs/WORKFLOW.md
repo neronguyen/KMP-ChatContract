@@ -6,17 +6,19 @@
 
 ---
 
-## 1. EGM Applicability Gate
+## 1. Architecture Decision Records (ADR) & Optional EGM Critic
 
-Use the **Elephant-and-Goldfish Model (EGM)** to author or update a technical design document (`docs/designs/*.md`) **only when** a task introduces or changes:
-- A new cross-module or cross-repo boundary, wire contract, or dependency topology
-- A state lifecycle, concurrency/retry invariant, or communication protocol
-- A new verification harness, static guardrail category, or UI architecture rule
+Before writing design docs or code, run **Gate 1 (`G1 Map`, ≤ 25 lines)** from `~/.gemini/config/AGENTS.md` so the human chooses the core trade-offs first.
 
-**Skip EGM design doc authoring** (implement and verify directly) for:
-- Expanding test coverage on an established pattern (e.g., adding tests to `*FeatureTest.kt` or `*ViewModelTest.kt`)
-- Localized bug fixes or internal refactors that preserve existing boundaries and contracts
-- Documentation syncs or routine dependency/CI maintenance
+1. **Default Design Record — Short ADR (`≤ 40` lines)**:
+   - Record durable architectural decisions in `<repo>/docs/adr/NNNN-<slug>.md` (`Context` → `Decision` → `Positive / Negative Outcomes`), modeled on lightweight ADRs. Pair with an Archify flow spec (§2.2) whenever changing a wire/state lifecycle. Never embed line-by-line code or phase-by-phase file edit scripts.
+   - **No RFCs in solo repos:** Global `AGENTS.md` Gate 1 (`≤ 25`-line Map) replaces multi-person RFC proposals.
+   - **Skip ADRs / Tech Designs** (the PR `Ownership Note` is sufficient) for localized bug fixes, test expansions, internal refactors, routine infra/CI maintenance, or features that preserve existing module boundaries and wire contracts.
+2. **Rare Escape Hatch — Short Tech Design (`≤ 150` lines) + Optional `/egm-review` Critic (After G1 Only)**:
+   - Use a concise Tech Design in `<repo>/docs/designs/<slug>.md` (`≤ 150` lines — wire contracts, edge-case invariants, rollout order only; zero step-by-step code) and optionally invoke `/egm-review` **only after** the human picks trade-offs in G1, and **only** for high-cost reversal risk across repos:
+     - A new cross-repo wire contract or breaking schema/migration rollout (`KMP-ChatContract` + Backend + Android)
+     - A non-trivial concurrency, retry, or distributed state-machine invariant
+   - EGM acts strictly as a **hostile risk critic** on the human's chosen design—never as an autonomous ghostwriter of multi-hundred-line specs. *(In Linear, `egm:required` denotes "needs short ADR/Tech Design + flow spec + optional critic"; `egm:skip` denotes "PR Ownership Note only".)*
 
 ---
 

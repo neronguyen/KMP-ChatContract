@@ -14,5 +14,5 @@ Closes CHAT-<num>
 
 - [ ] Mode: LEARN / SHIP / DELEGATE
 - [ ] One slice (≤ ~400 changed lines excluding generated/assets)
-- [ ] `./scripts/verify.sh clean` passes locally
+- [ ] `./scripts/verify.sh` passes locally
 - [ ] Docs updated per the Doc Map (module README / docs/README / Archify), or N/A
